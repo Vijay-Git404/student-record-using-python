@@ -45,6 +45,13 @@ def list_students_by_course(course):
         if course in info["courses"]:
             students.append(name)
     print(f"Students enrolled in {course}: {', '.join(students)}")
+def filter_top_students(threshold):
+    top_students=[]
+    for name in student_records:
+        avg = calculate_average_grade
+        if avg not None and avg>threshold:
+            top_students.append(name)
+    return top_students
 while True:
     print("\nMenu:")
     print("1. Add Student")
@@ -52,6 +59,7 @@ while True:
     print("3. Check Enrollment")
     print("4. Calculate Average Grade")
     print("5. List Students by Course")
+    print("6.Top students")
     print("6. Exit")
     choice = input("Enter your choice: ")
     
@@ -71,7 +79,10 @@ while True:
     elif choice == '5':
         course=input("Enter course name: ")
         list_students_by_course(course)
-    elif choice == '6':
+    elif choice =='6':
+        threshold = input("Enter Average")
+        filter_top_students(threshold)
+    elif choice == '7':
         print("Exiting the program.")
         break
     else:
